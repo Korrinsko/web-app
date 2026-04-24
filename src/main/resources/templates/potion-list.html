@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Potion List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>🧪薬倉庫</h1>
+
+<a class="button" th:href="@{/potions/add}">+ Add New Potion</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Effect</th>
+        <th>Rarity</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="potion : ${potions}">
+        <td th:text="${potion.id}"></td>
+        <td th:text="${potion.name}"></td>
+        <td th:text="${potion.effect}"></td>
+        <td th:text="${potion.rarity}"></td>
+        <td th:text="${potion.price}"></td>
+        <td class="action">
+            <a th:href="@{/potions/edit/{id}(id=${potion.id})}">Edit</a>
+            <a th:href="@{/potions/delete/{id}(id=${potion.id})}"
+               onclick="return confirm('Are you sure you want to delete this potion?')">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

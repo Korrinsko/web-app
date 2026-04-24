@@ -1,0 +1,22 @@
+# Java
+target/
+*.class
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# IntelliJ
+.idea/
+*.iml
+
+# VSCode
+.vscode/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# application properties (可选，看你要不要隐藏密码)
+# src/main/resources/application.properties

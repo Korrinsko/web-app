@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Potion Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${pageTitle}"></h1>
+
+    <form th:action="${potion.id == null} ? @{/potions/add} : @{/potions/edit}" method="post">
+        <input type="hidden" name="id" th:value="${potion.id}">
+
+        <label>Name</label>
+        <input type="text" name="name" th:value="${potion.name}" required>
+
+        <label>Effect</label>
+        <input type="text" name="effect" th:value="${potion.effect}" required>
+
+        <label>Rarity</label>
+        <input type="text" name="rarity" th:value="${potion.rarity}" required>
+
+        <label>Price</label>
+        <input type="number" name="price" th:value="${potion.price}" required>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <a th:href="@{/potions}">← Back to List</a>
+</div>
+</body>
+</html>
